@@ -34,9 +34,12 @@ We follow a structured, modular pipeline divided into two main assignments:
 *   *(To be updated in Assignment 2)*
 
 ## 4. Results
-*   **Baseline Model (Logistic Regression + TF-IDF):** 
+*   **Assignment 1: Baseline Model (Logistic Regression + TF-IDF):** 
     *   **ROC-AUC Score:** 0.5547
-    *   *(Assignment 2 results will be appended here).*
+    
+*   **Assignment 2 (FE + Word/Char TF-IDF + LogReg & LightGBM Ensemble):**
+    *   **Validation ROC-AUC Score: 0.8354**
+    *   **Public ROC-AUC Score: [kaggle score]**
 
 ## 5. Repository Structure
 Following the CENG313 guidelines, reusable codes are modularized inside the `src/` directory.
