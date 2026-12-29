@@ -17,7 +17,7 @@ The goal of this project is to build a binary classifier that predicts whether a
 
 ## 2. Dataset
 The dataset consists of a small labeled set (`train.csv` - ~2029 records) and a larger unlabeled test set. 
-*   **Key Features:** `body` (the text of the comment), `rule` (the text of the rule being evaluated), `subreddit` (the community).
+*   **Key Features:** `body` (the text of the comment), `rule` (the text of the rule being evaluated), `subreddit` (the community) and `positive_example_1/2`, `negative_example_1/2` (example comments that do / do not violate the rule).
 *   **Target Variable:** `rule_violation` (0: No violation, 1: Violation).
 *   **Characteristics:** The dataset is noisy (contains URLs, markdown, newlines) and has an imbalanced class distribution, necessitating rigorous text preprocessing and class-weighting strategies.
 
@@ -25,24 +25,37 @@ The dataset consists of a small labeled set (`train.csv` - ~2029 records) and a 
 We follow a structured, modular pipeline divided into two main assignments:
 
 **Assignment 1: EDA and Baseline Implementation**
-*   **Data Cleaning:** Applied Regex to remove URLs, HTML tags, markdown, and special characters.
+*   **Data Cleaning:** Lowercased the text and used regex to remove URLs, punctuation and extra whitespace.
 *   **Feature Engineering:** Concatenated the `clean_rule` and `clean_body` columns to create a context-aware textual feature (`combined_text`).
 *   **Vectorization:** TF-IDF Vectorizer with `max_features=5000`.
-*   **Baseline Model:** Logistic Regression using `class_weight='balanced'` to penalize majority class bias.
-
+*   **Baseline Model:** Logistic Regression (`max_iter=1000`), evaluated with ROC-AUC on a stratified 80/20 train/validation split.
 **Assignment 2: Proposed Solution**
-*   *(To be updated in Assignment 2)*
+*   **Data Augmentation:** The positive/negative example comments of every row (from both `train.csv` and `test.csv`) are converted into labelled training rows (positive → 1, negative → 0). This gives labelled data for every rule in the test set, including rules unseen in `train.csv`. Duplicate (rule, comment) pairs are merged by majority label, and validation comments are removed from the training pool to prevent leakage.
+*   **Model:** Fine-tuned **RoBERTa-base** cross-encoder that reads the rule and the comment together as a sentence pair (max length 256, lr 2e-5, batch size 16, 3 epochs, fp16).
+*   **No destructive cleaning:** Raw text (including URLs) is passed to the tokenizer.
 
 ## 4. Results
-*   **Assignment 1: Baseline Model (Logistic Regression + TF-IDF):** 
-    *   **ROC-AUC Score:** 0.5547
-    
-*   **Assignment 2 (FE + Word/Char TF-IDF + LogReg & LightGBM Ensemble):**
-    *   **Validation ROC-AUC Score: 0.8354**
-    *   **Public ROC-AUC Score: [kaggle score]**
+| Model | Validation ROC-AUC | Kaggle Public | Kaggle Private |
+| :--- | :---: | :---: | :---: |
+| **Assignment 1:** TF-IDF + Logistic Regression | 0.8283 | 0.55470 | 0.57485 |
+| **Assignment 2:** RoBERTa-base + rule-example augmentation | 0.85772 | 0.89420 | 0.89002 |
+
+The baseline's high validation score did not transfer to Kaggle because the test set contains rules that are not in `train.csv`. Using the rule examples as training data solved this problem.
 
 ## 5. Repository Structure
 Following the CENG313 guidelines, reusable codes are modularized inside the `src/` directory.
+```
+GROUP33_CENG313/
+├── assignment1_eda_baseline.ipynb   # Assignment 1: EDA + baseline (Colab)
+├── assignment2_solution.ipynb       # Assignment 2: proposed solution (Colab, GPU)
+├── src/
+│   ├── data.py      # load_data, clean_text, preprocess_and_vectorize
+│   ├── models.py    # train_baseline_model, evaluate_model
+│   └── utils.py     # plot_target_balance, save_submission
+├── data/            # place train.csv / test.csv here for local runs
+├── submissions/     # Kaggle submission screenshots
+└── requirements.txt
+```
 
 ## 6. How to Run the Notebooks
 
