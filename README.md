@@ -60,7 +60,7 @@ GROUP33_CENG313/
 ## 6. How to Run the Notebooks
 
 ### Local Execution
-1. **Clone the repository:** Run `git clone https://github.com/Ecem6/GROUP33_CENG313.git` and navigate into the project folder.
+1. **Clone the repository:** Run `git clone https://github.com/ceng313-2026/GROUP33_CENG313.git` and navigate into the project folder.
 2. **Environment setup:** Create a virtual environment using your preferred method (e.g., `python -m venv venv`) and activate it.
 3. **Install dependencies:** Execute `pip install -r requirements.txt` to install required libraries like `pandas`, `scikit-learn`, and `matplotlib`.
 4. **Data preparation:** Accept the competition rules on Kaggle and download the dataset. Extract the files and place them in a dedicated `data/` folder at the root of the project (ensuring paths like `data/train.csv` and `data/test.csv` are valid).
@@ -68,13 +68,28 @@ GROUP33_CENG313/
 
 ### Google Colab Execution
 To run the project in the cloud without local setup, you can pull the repository directly into a Colab instance.
-1. Open Google Colab and create a new notebook (or open the existing one).
-2. In the very first cell, run the following commands to fetch the source code and change the working directory:
+1. Open the notebook in Google Colab using the **"Open in Colab"** badge at the top of each notebook.
+2. For Assignment 2, select a GPU: `Runtime > Change runtime type > T4 GPU`.
+3. Upload `train.csv` and `test.csv` to `/content` (Files panel on the left).
+4. Run all cells (`Runtime > Run all`). The first cell fetches the source code and changes the working directory:
    ```python
-   !git clone https://github.com/Ecem6/GROUP33_CENG313.git /content/GROUP33_CENG313
-   %cd /content/GROUP33_CENG313
+   %cd /content
+   !rm -rf GROUP33_CENG313
+   !git clone https://github.com/ceng313-2026/GROUP33_CENG313.git
+   %cd GROUP33_CENG313
+   ```
+5. The Assignment 2 notebook saves and downloads `submission.csv`.
+
+## 7. Progress Log
+| Period | Work Done |
+| :--- | :--- |
+| Week 2 of November | Repository setup, EDA of `train.csv`, text cleaning, TF-IDF + Logistic Regression baseline (Assignment 1). |
+| November | First Kaggle submission (public 0.55470). Analysis showed that the test set contains rules unseen in `train.csv`. |
+| December | Experiments with improved TF-IDF features and LightGBM; switched to rule-example augmentation and a fine-tuned RoBERTa-base model. |
+| Week 4 of December | Final Assignment 2 notebook on Google Colab, Kaggle submission (public 0.89420), README update. |
 
 ## 8. Kaggle Submission History
 | Submission Phase | Public Score (ROC-AUC) | Private Score (ROC-AUC) | Model / Approach Description |
 | :--- | :---: | :---: | :--- |
 | **Submission 1** | **0.55470** | **0.57485** | Baseline TF-IDF + Logistic Regression |
+| **Submission 2** | **0.89420** | **0.89002** | RoBERTa-base + rule-example augmentation |
