@@ -83,9 +83,9 @@ To run the project in the cloud without local setup, you can pull the repository
 ## 7. Progress Log
 | Period | Work Done |
 | :--- | :--- |
-| Week 2 of November | Repository setup, EDA of `train.csv`, text cleaning, TF-IDF + Logistic Regression baseline (Assignment 1). |
-| November | First Kaggle submission (public 0.55470). Analysis showed that the test set contains rules unseen in `train.csv`. |
-| December | Experiments with improved TF-IDF features and LightGBM; switched to rule-example augmentation and a fine-tuned RoBERTa-base model. |
+| Week 1 of November | Repository setup, EDA of `train.csv`, text cleaning, TF-IDF + Logistic Regression baseline (Assignment 1). |
+| Week 2 of November | First Kaggle submission (public 0.55470). Analysis showed that the test set contains rules unseen in `train.csv`. |
+| Week 3 of December | Experiments with improved TF-IDF features and LightGBM; switched to rule-example augmentation and a fine-tuned RoBERTa-base model. |
 | Week 4 of December | Final Assignment 2 notebook on Google Colab, Kaggle submission (public 0.89420), README update. |
 
 ## 8. Kaggle Submission History
